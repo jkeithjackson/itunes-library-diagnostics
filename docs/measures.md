@@ -7,6 +7,26 @@ so a wrong model shows up immediately rather than silently.
 Table names assume the default import names: `tracks`, `playlists`,
 `playlist_tracks`.
 
+## About the committed CSVs
+
+`itunes_export/` holds the exact data these measures were written against, so
+every figure below can be checked rather than taken on trust.
+
+Two differences from what `itunes_export.py` produces on an unmodified library,
+both deliberate:
+
+- **Playlist names are generic.** `SmartPlaylist0001`, `Playlist0001`,
+  `PlaylistFolder0001`. iTunes' own playlists keep their names. Run the exporter
+  with `-showpln` to get real names in your own output.
+- **Ten columns are absent** — `Location` and `File Path`, which carry absolute
+  paths, and `Kind`, `Size`, `Bit Rate`, `Sample Rate`, `Purchased`,
+  `Protected`, `Content Rating` and `Comments`, which describe how files were
+  acquired and encoded rather than what is in the library. None is used by any
+  measure here.
+
+`fields.csv` reflects the committed columns. Its counts are fill rates from the
+source library, so they are unchanged by the column removals.
+
 ---
 
 ## Prerequisite: one Power Query column
@@ -32,11 +52,11 @@ iTunes, which is library maintenance rather than a modelling problem.
 
 **Second limitation.** The album measures below exclude podcasts via
 `Podcast <> TRUE()`, but media type in this export is spread across several
-partly-independent fields — `Track Type` (File 13,917 / URL 4,675 / Remote 3),
-`Podcast` (4,738), `Kind` (blank on 4,557) — and they do not partition the
-library cleanly. The video flags are internally consistent, but the
-podcast/URL boundary is not exact, and iTunes' own grouping appears to depend on
-a preference setting. Treat the podcast filter as approximate.
+partly-independent fields — `Track Type` (File 13,917 / URL 4,675 / Remote 3)
+and `Podcast` (4,738) — and they do not partition the library cleanly. The
+video flags are internally consistent, but the podcast/URL boundary is not
+exact, and iTunes' own grouping appears to depend on a preference setting.
+Treat the podcast filter as approximate.
 
 ---
 

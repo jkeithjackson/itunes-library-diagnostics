@@ -48,7 +48,7 @@ flag — no evidence of interaction and no flag recording that. Untested
 candidates: abandonment below iTunes' skip-counting threshold, an import path
 that does not write the flag, migration residue.
 
-The true nature of these discrepancies and an appropriate remedy will likely emerge through further development of the toolset which has thus far simplified both detection and correction. Their impact is minor enough to leave as fodder for later testing.
+The true nature of these discrepancies and an appropriate remedy will likely emerge through further development of the toolset which has thus far simplified both detection and correction. Their operational impact is minor enough to leave as fodder for later testing.
 
 **Bearing on the play logger:** iTunes defines a play as a completion; most
 streaming services define it as a threshold of elapsed seconds.

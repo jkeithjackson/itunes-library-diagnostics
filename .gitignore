@@ -1,6 +1,3 @@
-# Generated outputs contain personal library data (track names, file paths, play counts).
-# Excluded until a retention policy is decided.
-itunes_export/
 tit1_scan*.csv
 
 # Python bytecode cache

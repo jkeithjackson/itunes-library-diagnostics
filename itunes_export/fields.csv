@@ -1,0 +1,51 @@
+﻿Field,Type,Tracks With Value,Percent
+Track ID,int,18595,100.0
+Total Time,int,18578,99.9
+Track Number,int,11973,64.4
+Year,int,11967,64.4
+Date Modified,datetime,14021,75.4
+Date Added,datetime,18595,100.0
+Play Count,int,14328,77.1
+Play Date,int,13728,73.8
+Play Date UTC,datetime,13728,73.8
+Persistent ID,str,18595,100.0
+Track Type,str,18595,100.0
+File Folder Count,int,13917,74.8
+Library Folder Count,int,13917,74.8
+Name,str,18595,100.0
+Artist,str,16900,90.9
+Album Artist,str,9226,49.6
+Composer,str,7862,42.3
+Album,str,17586,94.6
+Genre,str,16645,89.5
+Skip Count,int,4127,22.2
+Skip Date,datetime,4128,22.2
+Disc Number,int,5568,29.9
+Disc Count,int,5570,30.0
+Track Count,int,6446,34.7
+Grouping,str,806,4.3
+Artwork Count,int,6901,37.1
+Sort Artist,str,4473,24.1
+Sort Album Artist,str,1162,6.2
+Sort Composer,str,214,1.2
+Sort Album,str,4565,24.5
+Sort Name,str,4218,22.7
+Volume Adjustment,int,83,0.4
+Disabled,bool,831,4.5
+BPM,int,61,0.3
+Compilation,bool,1414,7.6
+Release Date,datetime,7949,42.7
+Work,str,35,0.2
+Explicit,bool,1511,8.1
+Stop Time,int,4,0.0
+Rating,int,90,0.5
+Rating Computed,bool,83,0.4
+Album Rating,int,90,0.5
+Album Rating Computed,bool,76,0.4
+Clean,bool,30,0.2
+Music Video,bool,16,0.1
+Has Video,bool,18,0.1
+Part Of Gapless Album,bool,65,0.3
+Podcast,bool,4738,25.5
+Unplayed,bool,3841,20.7
+Movie,bool,2,0.0
