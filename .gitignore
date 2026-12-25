@@ -1,0 +1,13 @@
+# Generated outputs contain personal library data (track names, file paths, play counts).
+# Excluded until a retention policy is decided.
+itunes_export/
+tit1_scan*.csv
+
+# Python bytecode cache
+__pycache__/
+
+# Images saved by extract_art.py (copyrighted cover art; keep out of the repo)
+artwork_extracts/
+
+# Personal working notes, not part of the published record
+*_jkj.md
