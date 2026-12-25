@@ -29,6 +29,58 @@ source library, so they are unchanged by the column removals.
 
 ---
 
+## Building the report
+
+Order matters: each step gets harder to change once the next one depends on it.
+
+1. **Shape the data** — Home → Transform data. Set column types and add
+   `Album Key` (next section). These steps are recorded and re-run on every refresh.
+2. **Relate the tables** — Model view. Two relationships, both one-to-many from the
+   dimension into the bridge: `playlists[Playlist Persistent ID]` →
+   `playlist_tracks[Playlist Persistent ID]`, and `tracks[Persistent ID]` →
+   `playlist_tracks[Track Persistent ID]`. Power BI usually detects both on import;
+   double-click each to confirm cardinality and cross-filter direction.
+3. **Write the measures** — Home → New measure, one at a time, checking each against
+   the value given with it below.
+4. **Build the visuals last**, from measures that already return the right number.
+
+### Write measures; don't drag fields into Values
+
+Dropping `Play Count` onto a visual creates an *implicit* measure — Power BI
+aggregates it on the fly. That works, and it is a dead end: an implicit measure
+can't be referenced by another measure, can't be formatted centrally, and produces
+visual titles like "Sum of Play Count by Genre".
+
+`Skip Rate` is built from `[Total Skips]` and `[Total Plays]`, and can only reach
+them if they were written explicitly. Composition is the reason to write them.
+
+The working rule: **dimensions get dragged, measures get written.** `Genre`,
+`Album Key` and `Year` belong on a visual's axis or rows. Anything in the Values
+well should be a measure.
+
+### Reading DAX references
+
+| Form | Means |
+|---|---|
+| `[Total Plays]` | square brackets, no table name — a **measure** |
+| `tracks[Play Count]` | table prefix — a **column** |
+
+The convention carries real information: it says whether a value is computed per
+visual or stored per row.
+
+### Format on the measure, not the visual
+
+With a measure selected, the **Measure tools** ribbon tab sets its format — whole
+number with a thousands separator for counts, percentage with one decimal for
+rates. Set there, the format follows the measure into every visual that uses it.
+Set on a visual, it has to be set again every time.
+
+### Verify before building
+
+Put `[Total Plays]` in a card. It should read 172,626. If it doesn't, `Play Count`
+imported as text — fix the type in Power Query before going any further. Every
+measure below carries its expected value for the same reason.
+
 ## Prerequisite: one Power Query column
 
 `Album Artist` is blank on 9,369 of 18,595 tracks (50.4%), so it cannot identify
